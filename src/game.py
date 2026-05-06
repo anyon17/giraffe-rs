@@ -11,7 +11,7 @@ class Game:
         self.clock = pygame.time.Clock()
         self.ship = Ship()  # player controlled ship
         self.asteroids = [Asteroid() for _ in range(5)]
-        self.running = True
+        self.running = True  # continue running while game is active
 
     def run(self):
         """
