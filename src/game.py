@@ -9,11 +9,17 @@ class Game:
         self.screen = pygame.display.set_mode((800, 600))
         pygame.display.set_caption("Asteroid Game")
         self.clock = pygame.time.Clock()
-        self.ship = Ship()
+        self.ship = Ship()  # player controlled ship
         self.asteroids = [Asteroid() for _ in range(5)]
         self.running = True
 
     def run(self):
+        """
+        Main game loop that runs at 60fps.
+        Each iteration handles input events, updates all entity positions,
+        checks for collisions, and redraws the screen.
+        Loop exits when the ship collides with an asteroid.
+        """
         while self.running:
             self.handle_events()
             self.update()
@@ -38,6 +44,7 @@ class Game:
                 self.running = False  # Game over on collision
 
     def draw(self):
+        # black background
         self.screen.fill((0, 0, 0))
         self.ship.draw(self.screen)
         for asteroid in self.asteroids:
