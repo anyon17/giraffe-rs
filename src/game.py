@@ -43,6 +43,27 @@ class Game:
             if self.ship.collides_with(asteroid):
                 self.running = False  # Game over on collision
 
+    def reverse_string(self, s):
+        return s[::-1]
+
+    def add_prefix(self, s, prefix):
+        return prefix + s
+
+    def add_suffix(self, s, suffix):
+        return s + suffix
+
+    def greet_srinivas(self):
+        print("Hello, Srinivas")
+
+    def greet_bhfsdlskdskdlsk(self):
+        print("Hello, Bhfsdlskdskdlsk")
+
+    def do_nothing(self):
+        pass
+
+    def empty_function(self):
+        pass
+
     def draw(self):
         # black background
         self.screen.fill((0, 0, 0))
